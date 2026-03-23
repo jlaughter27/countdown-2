@@ -103,7 +103,73 @@
     </div>
   </dialog>
 
-  <!-- Easter Egg 5: Hidden word in the page title (double-click) -->
+  <!-- Easter Egg 5: Memory Map -->
+  <div id="map-egg" class="map-egg" title="Where have we been?">&#128205;</div>
+  <dialog id="map-dialog" class="map-dialog">
+    <div class="map-content">
+      <button id="map-close" class="map-close-btn">&times;</button>
+      <h2 class="map-title">Our Adventures</h2>
+      <p class="map-subtitle">Tap a pin to relive the memory</p>
+
+      <div class="map-canvas" id="map-canvas">
+        <!-- Subtle grid overlay -->
+        <div class="map-grid"></div>
+        <!-- Simplified landmass hints -->
+        <div class="map-land map-land-us"></div>
+        <div class="map-land map-land-cr"></div>
+
+        <!-- Connection line: Pensacola to Houston -->
+        <svg class="gulf-line" id="gulf-line" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <line x1="68" y1="72" x2="52" y2="75" stroke="rgba(0,200,180,0.4)" stroke-width="0.5" stroke-dasharray="2,2"/>
+        </svg>
+
+        <!-- Memory Pins -->
+        <div class="mem-pin" id="pin-vancouver" style="left:12%;top:18%;" data-loc="vancouver">
+          <span class="pin-dot"></span>
+          <span class="pin-label">Vancouver</span>
+        </div>
+        <div class="mem-pin" id="pin-yosemite" style="left:14%;top:48%;" data-loc="yosemite">
+          <span class="pin-dot"></span>
+          <span class="pin-label">Yosemite</span>
+        </div>
+        <div class="mem-pin" id="pin-yellowstone" style="left:28%;top:28%;" data-loc="yellowstone">
+          <span class="pin-dot"></span>
+          <span class="pin-label">Yellowstone</span>
+        </div>
+        <div class="mem-pin" id="pin-monterey" style="left:10%;top:44%;" data-loc="monterey">
+          <span class="pin-dot"></span>
+          <span class="pin-label">Monterey</span>
+        </div>
+        <div class="mem-pin" id="pin-vail" style="left:32%;top:42%;" data-loc="vail">
+          <span class="pin-dot"></span>
+          <span class="pin-label">Vail</span>
+        </div>
+        <div class="mem-pin" id="pin-missouri" style="left:52%;top:45%;" data-loc="missouri">
+          <span class="pin-dot"></span>
+          <span class="pin-label">Missouri</span>
+        </div>
+        <div class="mem-pin" id="pin-pensacola" style="left:68%;top:72%;" data-loc="pensacola">
+          <span class="pin-dot"></span>
+          <span class="pin-label">Pensacola</span>
+        </div>
+        <div class="mem-pin" id="pin-houston" style="left:52%;top:75%;" data-loc="houston">
+          <span class="pin-dot"></span>
+          <span class="pin-label">Houston</span>
+        </div>
+        <div class="mem-pin" id="pin-costarica" style="left:48%;top:95%;" data-loc="costarica">
+          <span class="pin-dot pin-dot-intl"></span>
+          <span class="pin-label">Costa Rica</span>
+        </div>
+      </div>
+
+      <!-- Memory card (shows on pin tap) -->
+      <div class="mem-card" id="mem-card">
+        <div class="mem-card-inner" id="mem-card-inner"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Easter Egg 6: Hidden word in the page title (double-click) -->
 
   <script src="love.js"></script>
 </body>

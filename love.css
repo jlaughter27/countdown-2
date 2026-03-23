@@ -701,6 +701,319 @@ body {
   100% { transform: translateY(350px) rotate(360deg); opacity: 0.3; }
 }
 
+/* ===== EASTER EGG 5: Memory Map ===== */
+.map-egg {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0.1;
+  transition: opacity 0.4s, transform 0.4s;
+  z-index: 10;
+  user-select: none;
+}
+.map-egg:hover {
+  opacity: 0.4;
+  transform: translateX(-50%) scale(1.2);
+}
+
+.map-dialog {
+  background: transparent;
+  border: none;
+  padding: 0;
+  max-width: min(680px, 95vw);
+  max-height: 95vh;
+  width: 95vw;
+}
+.map-dialog::backdrop {
+  background: rgba(0, 0, 5, 0.92);
+  backdrop-filter: blur(6px);
+}
+.map-content {
+  background: linear-gradient(145deg, #080818, #0a1020);
+  border: 1px solid rgba(100, 150, 255, 0.15);
+  border-radius: 1.2rem;
+  padding: 1.5rem 1rem 1rem;
+  position: relative;
+  animation: unlockReveal 0.6s ease-out;
+  overflow: hidden;
+}
+.map-close-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.8rem;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.4);
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 20;
+  transition: color 0.2s;
+}
+.map-close-btn:hover { color: rgba(255,255,255,0.8); }
+.map-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.5rem;
+  color: #a0c0ff;
+  text-align: center;
+  margin-bottom: 0.2rem;
+}
+.map-subtitle {
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgba(160,180,220,0.5);
+  margin-bottom: 0.8rem;
+}
+
+/* Map Canvas */
+.map-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.6 / 1;
+  background: radial-gradient(ellipse at 40% 40%, #0d1530 0%, #080815 100%);
+  border-radius: 0.8rem;
+  overflow: hidden;
+  border: 1px solid rgba(100,150,255,0.08);
+}
+
+/* Subtle grid */
+.map-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(100,150,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100,150,255,0.04) 1px, transparent 1px);
+  background-size: 10% 10%;
+}
+
+/* Landmass hints */
+.map-land-us {
+  position: absolute;
+  top: 10%;
+  left: 5%;
+  width: 80%;
+  height: 65%;
+  background: rgba(40, 60, 100, 0.08);
+  border-radius: 30% 20% 40% 15%;
+  border: 1px solid rgba(60, 90, 140, 0.06);
+}
+.map-land-cr {
+  position: absolute;
+  bottom: 0;
+  left: 40%;
+  width: 18%;
+  height: 15%;
+  background: rgba(40, 80, 60, 0.08);
+  border-radius: 30% 50% 20% 40%;
+  border: 1px solid rgba(60, 120, 80, 0.06);
+}
+
+/* Gulf coast connection line */
+.gulf-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.gulf-line.visible {
+  opacity: 1;
+  animation: gulfPulse 2s ease-in-out infinite;
+}
+@keyframes gulfPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* Memory Pins */
+.mem-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.pin-dot {
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle, #ff6b8a, #c0356b);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(255, 100, 150, 0.5);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: block;
+}
+.pin-dot-intl {
+  background: radial-gradient(circle, #6bffa0, #35c06b);
+  box-shadow: 0 0 8px rgba(100, 255, 150, 0.5);
+}
+.mem-pin:hover .pin-dot {
+  transform: scale(1.5);
+  box-shadow: 0 0 15px rgba(255, 100, 150, 0.8);
+}
+.mem-pin:hover .pin-dot-intl {
+  box-shadow: 0 0 15px rgba(100, 255, 150, 0.8);
+}
+.pin-label {
+  font-size: 0.55rem;
+  color: rgba(200, 210, 230, 0.5);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: color 0.3s;
+}
+.mem-pin:hover .pin-label {
+  color: rgba(200, 210, 230, 0.9);
+}
+.mem-pin.active .pin-dot {
+  transform: scale(1.8);
+  box-shadow: 0 0 20px rgba(255, 100, 150, 1);
+}
+.mem-pin.active .pin-label {
+  color: #fff;
+  font-weight: bold;
+}
+
+/* Memory Card */
+.mem-card {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, margin 0.3s ease;
+  margin-top: 0;
+}
+.mem-card.open {
+  max-height: 300px;
+  margin-top: 0.8rem;
+}
+.mem-card-inner {
+  background: rgba(15, 20, 40, 0.8);
+  border: 1px solid rgba(100, 150, 255, 0.12);
+  border-radius: 0.8rem;
+  padding: 1.2rem;
+  text-align: center;
+}
+.mem-card-inner h3 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.2rem;
+  margin-bottom: 0.4rem;
+}
+.mem-card-inner .mem-badge {
+  font-size: 0.7rem;
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 1rem;
+  margin-bottom: 0.6rem;
+  font-weight: bold;
+  letter-spacing: 0.05rem;
+  text-transform: uppercase;
+}
+.mem-card-inner p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #c0c8e0;
+}
+.mem-card-inner .mem-icon {
+  font-size: 2rem;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+
+/* Location-specific card themes */
+.mem-card-inner.theme-tropical {
+  border-color: rgba(100, 255, 150, 0.2);
+  background: linear-gradient(135deg, rgba(10, 40, 20, 0.9), rgba(15, 20, 40, 0.9));
+}
+.mem-card-inner.theme-tropical h3 { color: #6bffa0; }
+.mem-card-inner.theme-tropical .mem-badge { background: rgba(100, 255, 150, 0.15); color: #6bffa0; }
+
+.mem-card-inner.theme-parks {
+  border-color: rgba(180, 140, 60, 0.2);
+  background: linear-gradient(135deg, rgba(40, 30, 10, 0.9), rgba(15, 20, 40, 0.9));
+}
+.mem-card-inner.theme-parks h3 { color: #e0c060; }
+.mem-card-inner.theme-parks .mem-badge { background: rgba(180, 140, 60, 0.15); color: #e0c060; }
+
+.mem-card-inner.theme-aquatic {
+  border-color: rgba(0, 200, 200, 0.2);
+  background: linear-gradient(135deg, rgba(0, 30, 40, 0.9), rgba(15, 20, 40, 0.9));
+}
+.mem-card-inner.theme-aquatic h3 { color: #40e0e0; }
+.mem-card-inner.theme-aquatic .mem-badge { background: rgba(0, 200, 200, 0.15); color: #40e0e0; }
+
+.mem-card-inner.theme-ski {
+  border-color: rgba(180, 220, 255, 0.2);
+  background: linear-gradient(135deg, rgba(20, 30, 50, 0.9), rgba(15, 20, 40, 0.9));
+}
+.mem-card-inner.theme-ski h3 { color: #b0d8ff; }
+.mem-card-inner.theme-ski .mem-badge { background: rgba(180, 220, 255, 0.15); color: #b0d8ff; }
+
+.mem-card-inner.theme-gulf {
+  border-color: rgba(0, 200, 180, 0.2);
+  background: linear-gradient(135deg, rgba(0, 30, 30, 0.9), rgba(15, 20, 40, 0.9));
+}
+.mem-card-inner.theme-gulf h3 { color: #40e0d0; }
+.mem-card-inner.theme-gulf .mem-badge { background: rgba(0, 200, 180, 0.15); color: #40e0d0; }
+
+.mem-card-inner.theme-heartland {
+  border-color: rgba(255, 140, 140, 0.2);
+  background: linear-gradient(135deg, rgba(40, 15, 15, 0.9), rgba(15, 20, 40, 0.9));
+}
+.mem-card-inner.theme-heartland h3 { color: #ff9090; }
+.mem-card-inner.theme-heartland .mem-badge { background: rgba(255, 140, 140, 0.15); color: #ff9090; }
+
+/* Ranger badge animation */
+.ranger-badge {
+  display: inline-block;
+  border: 2px solid #e0c060;
+  border-radius: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.65rem;
+  color: #e0c060;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+  margin-top: 0.3rem;
+  animation: badgeStamp 0.4s ease-out;
+  transform-origin: center;
+}
+@keyframes badgeStamp {
+  0% { transform: scale(2) rotate(-10deg); opacity: 0; }
+  60% { transform: scale(0.9) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Chairlift animation */
+.chairlift {
+  display: inline-block;
+  animation: chairliftSwing 2s ease-in-out infinite;
+  font-size: 1.5rem;
+}
+@keyframes chairliftSwing {
+  0%, 100% { transform: translateX(-15px) rotate(-3deg); }
+  50% { transform: translateX(15px) rotate(3deg); }
+}
+
+/* Tropical overlay on map */
+.map-canvas.tropical-mode {
+  background: radial-gradient(ellipse at 45% 85%, rgba(0, 80, 40, 0.3), transparent 50%),
+              radial-gradient(ellipse at 40% 40%, #0d1530 0%, #080815 100%);
+}
+.map-canvas.tropical-mode .map-land-cr {
+  background: rgba(40, 120, 60, 0.2);
+  box-shadow: 0 0 30px rgba(100, 255, 150, 0.15);
+  border-color: rgba(100, 200, 120, 0.2);
+}
+
+/* Aquatic mode on map */
+.map-canvas.aquatic-mode {
+  background: radial-gradient(ellipse at 12% 46%, rgba(0, 150, 150, 0.15), transparent 30%),
+              radial-gradient(ellipse at 40% 40%, #0d1530 0%, #080815 100%);
+}
+
 /* Responsive */
 @media (max-width: 480px) {
   .container { padding: 1rem; }
@@ -708,6 +1021,10 @@ body {
   .moon-egg { top: 0.8rem; left: 0.8rem; }
   .disco-egg { top: 0.8rem; right: 2.5rem; }
   .toys-egg { bottom: 1rem; left: 1rem; }
+  .map-egg { bottom: 3.5rem; }
+  .pin-label { font-size: 0.45rem; }
+  .mem-card-inner { padding: 0.8rem; }
+  .mem-card-inner p { font-size: 0.8rem; }
 }
 
 /* Shake animation for wrong password */

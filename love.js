@@ -287,7 +287,157 @@
   });
   toysClose.addEventListener('click', () => toysDialog.close());
 
-  // ===== EASTER EGG 5: Double-click the title =====
+  // ===== EASTER EGG 5: Memory Map =====
+  const mapEgg = document.getElementById('map-egg');
+  const mapDialog = document.getElementById('map-dialog');
+  const mapClose = document.getElementById('map-close');
+  const mapCanvas = document.getElementById('map-canvas');
+  const memCard = document.getElementById('mem-card');
+  const memCardInner = document.getElementById('mem-card-inner');
+  let activePin = null;
+
+  const locationData = {
+    vancouver: {
+      theme: 'tropical',
+      icon: '\u{1F334}\u{2708}\uFE0F',
+      title: 'Vancouver & Costa Rica',
+      badge: 'The International Tier',
+      text: 'From the mountains of the Pacific Northwest to the rainforests of Central America \u2014 we don\'t just travel, we explore the world together.',
+      mapEffect: 'tropical'
+    },
+    yosemite: {
+      theme: 'parks',
+      icon: '\u{1F3DE}\uFE0F',
+      title: 'Yosemite',
+      badge: 'National Park Badge',
+      text: 'Standing beneath those granite walls with you, the world felt so big and so perfectly small all at once.',
+      showBadge: true,
+      badgeText: '\u2605 YOSEMITE \u2605 EXPLORED'
+    },
+    yellowstone: {
+      theme: 'parks',
+      icon: '\u{1F30B}',
+      title: 'Yellowstone',
+      badge: 'National Park Badge',
+      text: 'Geysers, hot springs, and grizzly bears \u2014 but the most breathtaking thing there was watching your face light up.',
+      showBadge: true,
+      badgeText: '\u2605 YELLOWSTONE \u2605 EXPLORED'
+    },
+    monterey: {
+      theme: 'aquatic',
+      icon: '\u{1F42C}\u{1F30A}',
+      title: 'Monterey Bay',
+      badge: 'Aquatic Theme',
+      text: 'The ocean, the aquarium, the coastline \u2014 and somewhere in the background, Steve Perry singing about never stopping believing.',
+      mapEffect: 'aquatic'
+    },
+    vail: {
+      theme: 'ski',
+      icon: '\u{26F7}\uFE0F',
+      title: 'Vail',
+      badge: 'Ski Mode',
+      text: 'Cold mountain air, warm cocoa, and the person I love most beside me on the slopes. Pure magic.',
+      showChairlift: true
+    },
+    pensacola: {
+      theme: 'gulf',
+      icon: '\u{1F3D6}\uFE0F',
+      title: 'Pensacola',
+      badge: 'Gulf Coast Connection',
+      text: 'Sugar-white sand and emerald waters \u2014 where the Gulf breeze carries our best memories.',
+      showGulfLine: true
+    },
+    houston: {
+      theme: 'gulf',
+      icon: '\u{1F680}',
+      title: 'Houston',
+      badge: 'Gulf Coast Connection',
+      text: 'Space City \u2014 proof that our love story has no limits, not even the sky.',
+      showGulfLine: true
+    },
+    missouri: {
+      theme: 'heartland',
+      icon: '\u{1F3A2}',
+      title: 'Missouri',
+      badge: 'The Heartland',
+      text: 'The heart of America and the heart of so many family memories \u2014 Silver Dollar City, the Arch, and everything in between.'
+    },
+    costarica: {
+      theme: 'tropical',
+      icon: '\u{1F99C}\u{1F334}',
+      title: 'Costa Rica',
+      badge: 'The International Tier',
+      text: 'Pura Vida \u2014 the pure life. And that\'s exactly what every moment with you feels like.',
+      mapEffect: 'tropical'
+    }
+  };
+
+  mapEgg.addEventListener('click', () => {
+    mapDialog.showModal();
+    resetMap();
+  });
+  mapClose.addEventListener('click', () => {
+    mapDialog.close();
+    resetMap();
+  });
+
+  function resetMap() {
+    memCard.classList.remove('open');
+    mapCanvas.classList.remove('tropical-mode', 'aquatic-mode');
+    document.getElementById('gulf-line').classList.remove('visible');
+    document.querySelectorAll('.mem-pin').forEach(p => p.classList.remove('active'));
+    activePin = null;
+  }
+
+  // Pin click handlers
+  document.querySelectorAll('.mem-pin').forEach(pin => {
+    pin.addEventListener('click', () => {
+      const loc = pin.dataset.loc;
+      const data = locationData[loc];
+      if (!data) return;
+
+      // Toggle off if same pin
+      if (activePin === loc) {
+        resetMap();
+        return;
+      }
+
+      // Reset previous state
+      mapCanvas.classList.remove('tropical-mode', 'aquatic-mode');
+      document.getElementById('gulf-line').classList.remove('visible');
+      document.querySelectorAll('.mem-pin').forEach(p => p.classList.remove('active'));
+
+      // Activate this pin
+      pin.classList.add('active');
+      activePin = loc;
+
+      // Apply map effects
+      if (data.mapEffect === 'tropical') mapCanvas.classList.add('tropical-mode');
+      if (data.mapEffect === 'aquatic') mapCanvas.classList.add('aquatic-mode');
+      if (data.showGulfLine) document.getElementById('gulf-line').classList.add('visible');
+
+      // Build card content
+      let extra = '';
+      if (data.showBadge) {
+        extra = '<div class="ranger-badge">' + data.badgeText + '</div>';
+      }
+      if (data.showChairlift) {
+        extra = '<span class="chairlift">\u{1F6A1}</span>';
+      }
+
+      memCardInner.className = 'mem-card-inner theme-' + data.theme;
+      memCardInner.innerHTML =
+        '<span class="mem-icon">' + data.icon + '</span>' +
+        '<h3>' + data.title + '</h3>' +
+        '<span class="mem-badge">' + data.badge + '</span>' +
+        '<p>' + data.text + '</p>' +
+        extra;
+
+      memCard.classList.add('open');
+    });
+  });
+
+  // ===== EASTER EGG 6: Double-click the title =====
   const titleEl = document.querySelector('.title');
   titleEl.addEventListener('dblclick', () => {
     titleEl.style.transition = 'all 0.6s ease';
@@ -301,7 +451,7 @@
   });
 
   // Close dialogs on backdrop click
-  [lockDialog, unlockedDialog, moonDialog, discoDialog, toysDialog].forEach(dialog => {
+  [lockDialog, unlockedDialog, moonDialog, discoDialog, toysDialog, mapDialog].forEach(dialog => {
     dialog.addEventListener('click', (e) => {
       if (e.target === dialog) dialog.close();
     });
