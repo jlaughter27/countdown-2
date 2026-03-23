@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You</title>
+  <link rel="stylesheet" href="love.css" />
+</head>
+<body>
+  <!-- Floating hearts background -->
+  <div id="hearts-bg"></div>
+
+  <!-- Main heart area -->
+  <div class="container">
+    <h1 class="title">Hover over the heart</h1>
+    <div id="heart" class="heart" aria-label="Hover for a love message">&#10084;</div>
+    <div id="message-box" class="message-box">
+      <p id="message"></p>
+    </div>
+  </div>
+
+  <!-- Easter Egg 1: The Lock -->
+  <div id="lock-icon" class="lock-icon" title="What could this be?">&#128274;</div>
+  <dialog id="lock-dialog" class="lock-dialog">
+    <div class="lock-content">
+      <h2>&#128274; A Secret Just for Us</h2>
+      <p>Enter our special date to unlock...</p>
+      <div class="date-inputs">
+        <input type="text" id="lock-month" placeholder="MM" maxlength="2" inputmode="numeric" />
+        <span class="date-sep">/</span>
+        <input type="text" id="lock-day" placeholder="DD" maxlength="2" inputmode="numeric" />
+        <span class="date-sep">/</span>
+        <input type="text" id="lock-year" placeholder="YYYY" maxlength="4" inputmode="numeric" />
+      </div>
+      <button id="lock-submit" class="lock-btn">Unlock</button>
+      <p id="lock-hint" class="lock-hint"></p>
+      <button id="lock-close" class="lock-close">&times;</button>
+    </div>
+  </dialog>
+
+  <!-- Easter Egg 1: Unlocked content -->
+  <dialog id="unlocked-dialog" class="unlocked-dialog">
+    <div class="unlocked-content">
+      <div class="unlocked-hearts">&#10084; &#10084; &#10084;</div>
+      <h2>My Forever Person</h2>
+      <div class="unlocked-text">
+        <p>Since August 22, 2015, every single day with you has been the greatest adventure of my life.</p>
+        <p>I have loved traveling the world with you — from every new city we've explored together to every quiet sunrise we've shared in places we never imagined we'd see. You make every destination feel like home.</p>
+        <p>And building a family with you? That's the most beautiful journey of all. Watching us grow together, seeing the life we've created — there's nothing in this world I'm more proud of.</p>
+        <p>You are my best friend, my favorite travel partner, my home, and the love of my life. Every day I wake up grateful that I get to do this life with you.</p>
+        <p id="days-together" class="days-counter"></p>
+        <p class="forever">Forever and always yours. &#10084;</p>
+      </div>
+      <button id="unlocked-close" class="unlocked-close-btn">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Easter Egg 2: Hidden star (click 7 times to reveal a surprise) -->
+  <div id="star-egg" class="star-egg" title="Just a little star...">&#10022;</div>
+  <dialog id="star-dialog" class="star-dialog">
+    <div class="star-content">
+      <h2>&#127775; You Found a Secret! &#127775;</h2>
+      <p class="star-msg">If I had to choose between breathing and loving you, I would use my last breath to tell you that I love you.</p>
+      <div class="star-animation" id="star-burst"></div>
+      <button id="star-close" class="star-close-btn">&#10084;</button>
+    </div>
+  </dialog>
+
+  <!-- Easter Egg 3: Hidden word in the page title (triple-click) -->
+
+  <script src="love.js"></script>
+</body>
+</html>
