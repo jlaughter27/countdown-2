@@ -311,82 +311,403 @@ body {
 }
 .unlocked-close-btn:hover { transform: scale(1.05); }
 
-/* ===== EASTER EGG 2: Star ===== */
-.star-egg {
+/* ===== EASTER EGG 2: Moon ===== */
+.moon-egg {
   position: fixed;
   top: 1.2rem;
   left: 1.2rem;
-  font-size: 1rem;
-  color: rgba(255, 255, 200, 0.08);
-  cursor: default;
-  user-select: none;
-  z-index: 10;
-  transition: color 0.3s, transform 0.3s, text-shadow 0.3s;
-}
-.star-egg:hover {
-  color: rgba(255, 255, 200, 0.2);
-}
-.star-egg.awakened {
-  color: gold;
-  text-shadow: 0 0 10px gold;
-  animation: starSpin 1s ease;
+  font-size: 1.3rem;
   cursor: pointer;
+  opacity: 0.15;
+  transition: opacity 0.4s, transform 0.3s, text-shadow 0.3s;
+  z-index: 10;
+  user-select: none;
 }
-@keyframes starSpin {
-  0% { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(180deg) scale(1.5); }
-  100% { transform: rotate(360deg) scale(1); }
+.moon-egg:hover {
+  opacity: 0.45;
+  transform: scale(1.15);
+  text-shadow: 0 0 12px rgba(255, 255, 200, 0.4);
 }
 
-.star-dialog {
+.moon-dialog {
+  background: transparent;
+  border: none;
+  padding: 0;
+  max-width: min(500px, 92vw);
+  max-height: 90vh;
+}
+.moon-dialog::backdrop {
+  background: rgba(0, 0, 10, 0.92);
+}
+.moon-scene {
+  background: linear-gradient(180deg, #05051a 0%, #0a0a2e 40%, #1a1a3a 70%, #2a2a3a 100%);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.moon-big {
+  font-size: 5rem;
+  animation: moonGlow 3s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+}
+@keyframes moonGlow {
+  0%, 100% { text-shadow: 0 0 30px rgba(255, 255, 200, 0.4); filter: brightness(1); }
+  50% { text-shadow: 0 0 60px rgba(255, 255, 200, 0.7); filter: brightness(1.15); }
+}
+.moon-surface {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(0deg, #3a3a4a, #2a2a3a);
+  border-radius: 0 0 1.5rem 1.5rem;
+  z-index: 1;
+}
+.moon-surface::before {
+  content: '';
+  position: absolute;
+  width: 30px; height: 30px;
+  background: rgba(60,60,70,0.7);
+  border-radius: 50%;
+  top: 20px; left: 25%;
+}
+.moon-surface::after {
+  content: '';
+  position: absolute;
+  width: 20px; height: 20px;
+  background: rgba(60,60,70,0.5);
+  border-radius: 50%;
+  top: 30px; right: 30%;
+}
+.moon-flag {
+  position: absolute;
+  bottom: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+}
+.moon-flag-pole {
+  width: 3px;
+  height: 90px;
+  background: linear-gradient(180deg, #ccc, #888);
+  border-radius: 2px;
+}
+.moon-flag-banner {
+  background: linear-gradient(135deg, #e8365d, #ff6b8a);
+  color: #fff;
+  font-family: 'Dancing Script', cursive;
+  font-size: 0.95rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0 0.4rem 0.4rem 0;
+  line-height: 1.3;
+  white-space: nowrap;
+  animation: flagWave 2s ease-in-out infinite;
+  transform-origin: left center;
+}
+@keyframes flagWave {
+  0%, 100% { transform: skewY(0deg); }
+  25% { transform: skewY(-1deg); }
+  75% { transform: skewY(1deg); }
+}
+.moon-footprints {
+  position: absolute;
+  bottom: 20px;
+  right: 25%;
+  font-size: 1rem;
+  opacity: 0.4;
+  z-index: 3;
+  letter-spacing: 0.5rem;
+}
+.moon-stars-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.moon-stars-bg::before,
+.moon-stars-bg::after {
+  content: '✦';
+  position: absolute;
+  color: rgba(255,255,255,0.3);
+  font-size: 0.5rem;
+  animation: twinkle 2s ease-in-out infinite;
+}
+.moon-stars-bg::before { top: 15%; left: 20%; animation-delay: 0s; }
+.moon-stars-bg::after { top: 25%; right: 15%; animation-delay: 1s; }
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.8; }
+}
+.moon-close-btn {
+  position: absolute;
+  top: 0.8rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.5);
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 5;
+  transition: color 0.2s;
+}
+.moon-close-btn:hover { color: rgba(255,255,255,0.9); }
+
+/* ===== EASTER EGG 3: Disco Ball ===== */
+.disco-egg {
+  position: fixed;
+  top: 1.2rem;
+  right: 4rem;
+  z-index: 10;
+  cursor: pointer;
+  user-select: none;
+}
+.disco-ball-icon {
+  font-size: 1.2rem;
+  opacity: 0.12;
+  transition: opacity 0.4s, transform 0.3s;
+}
+.disco-egg:hover .disco-ball-icon {
+  opacity: 0.4;
+  transform: scale(1.15);
+}
+.disco-lights {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.disco-egg:hover .disco-lights {
+  opacity: 1;
+}
+.disco-lights::before,
+.disco-lights::after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 20px;
+  border-radius: 2px;
+  opacity: 0.5;
+}
+.disco-lights::before {
+  background: #ff6b8a;
+  top: -8px; left: 10px;
+  transform: rotate(-25deg);
+  animation: discoFlicker 1.2s ease-in-out infinite;
+}
+.disco-lights::after {
+  background: #8a6bff;
+  top: -8px; right: 10px;
+  transform: rotate(25deg);
+  animation: discoFlicker 1.2s ease-in-out 0.6s infinite;
+}
+@keyframes discoFlicker {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+.disco-dialog {
   background: transparent;
   border: none;
   padding: 0;
   max-width: min(440px, 90vw);
 }
-.star-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.75);
+.disco-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(4px);
 }
-.star-content {
-  background: linear-gradient(145deg, #1a1a00, #0d0d2b);
-  border: 1px solid rgba(255, 215, 0, 0.3);
+.disco-content {
+  background: linear-gradient(145deg, #0d0020, #1a0030);
+  border: 1px solid rgba(180, 100, 255, 0.2);
   border-radius: 1.2rem;
   padding: 2rem;
   text-align: center;
-  box-shadow: 0 0 40px rgba(255, 215, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(150, 80, 255, 0.15);
   animation: unlockReveal 0.6s ease-out;
 }
-.star-content h2 {
-  font-family: 'Dancing Script', cursive;
-  font-size: 1.5rem;
-  color: gold;
-  margin-bottom: 1rem;
+.disco-ball-big {
+  font-size: 3.5rem;
+  animation: discoBounce 1.5s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
 }
-.star-msg {
+@keyframes discoBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(5deg); }
+}
+.disco-content h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.6rem;
+  color: #d8a0ff;
+  margin: 0.8rem 0;
+  position: relative;
+  z-index: 2;
+}
+.disco-msg {
   font-style: italic;
-  color: #e0d8c0;
+  color: #e0d0f0;
   line-height: 1.7;
   font-size: 1.05rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.2rem;
+  position: relative;
+  z-index: 2;
 }
-.star-close-btn {
-  background: linear-gradient(135deg, #b8860b, #daa520);
+.disco-floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(90deg,
+    rgba(255,100,150,0.1),
+    rgba(100,100,255,0.1),
+    rgba(255,200,100,0.1),
+    rgba(100,255,200,0.1),
+    rgba(255,100,150,0.1)
+  );
+  background-size: 200% 100%;
+  animation: discoFloor 3s linear infinite;
+  border-radius: 0 0 1.2rem 1.2rem;
+}
+@keyframes discoFloor {
+  0% { background-position: 0% 0; }
+  100% { background-position: 200% 0; }
+}
+.disco-close-btn {
+  background: linear-gradient(135deg, #8a40c0, #c060e0);
   color: #fff;
   border: none;
   border-radius: 2rem;
   padding: 0.5rem 1.5rem;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   cursor: pointer;
   transition: transform 0.2s;
+  position: relative;
+  z-index: 2;
 }
-.star-close-btn:hover { transform: scale(1.1); }
+.disco-close-btn:hover { transform: scale(1.1); }
+
+/* ===== EASTER EGG 4: Toys ===== */
+.toys-egg {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  z-index: 10;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  gap: 0.4rem;
+}
+.toy {
+  font-size: 0.9rem;
+  opacity: 0.12;
+  transition: opacity 0.4s, transform 0.3s;
+  display: inline-block;
+}
+.toys-egg:hover .toy {
+  opacity: 0.35;
+}
+.toy-1 { transform: rotate(-10deg); }
+.toy-2 { transform: rotate(5deg) translateY(2px); }
+.toy-3 { transform: rotate(-5deg) translateY(-1px); }
+
+.toys-dialog {
+  background: transparent;
+  border: none;
+  padding: 0;
+  max-width: min(420px, 90vw);
+}
+.toys-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+}
+.toys-content {
+  background: linear-gradient(145deg, #1a1000, #1e0a1a);
+  border: 1px solid rgba(255, 180, 100, 0.2);
+  border-radius: 1.2rem;
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(255, 180, 100, 0.12);
+  animation: unlockReveal 0.6s ease-out;
+}
+.toys-icons {
+  font-size: 2.5rem;
+  letter-spacing: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+.toys-content h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.5rem;
+  color: #ffc080;
+  margin-bottom: 0.8rem;
+}
+.toys-msg {
+  color: #e0d0c0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 0.3rem;
+}
+.toys-reveal {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.6rem;
+  color: #ff8a6b;
+  margin-bottom: 1rem;
+  animation: toysRevealPulse 1.5s ease-in-out infinite;
+}
+@keyframes toysRevealPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+.toys-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.toys-close-btn {
+  background: linear-gradient(135deg, #c07830, #e0a040);
+  color: #fff;
+  border: none;
+  border-radius: 2rem;
+  padding: 0.5rem 1.5rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+  position: relative;
+  z-index: 2;
+}
+.toys-close-btn:hover { transform: scale(1.1); }
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(350px) rotate(360deg); opacity: 0.3; }
+}
 
 /* Responsive */
 @media (max-width: 480px) {
   .container { padding: 1rem; }
   .lock-icon { bottom: 1rem; right: 1rem; }
-  .star-egg { top: 0.8rem; left: 0.8rem; }
+  .moon-egg { top: 0.8rem; left: 0.8rem; }
+  .disco-egg { top: 0.8rem; right: 2.5rem; }
+  .toys-egg { bottom: 1rem; left: 1rem; }
 }
 
 /* Shake animation for wrong password */

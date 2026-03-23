@@ -222,54 +222,76 @@
 
   unlockedClose.addEventListener('click', () => unlockedDialog.close());
 
-  // ===== EASTER EGG 2: Star (click 7 times) =====
-  const starEgg = document.getElementById('star-egg');
-  const starDialog = document.getElementById('star-dialog');
-  const starClose = document.getElementById('star-close');
-  let starClicks = 0;
-  let starTimer = null;
+  // ===== EASTER EGG 2: Moon =====
+  const moonEgg = document.getElementById('moon-egg');
+  const moonDialog = document.getElementById('moon-dialog');
+  const moonClose = document.getElementById('moon-close');
 
-  starEgg.addEventListener('click', () => {
-    starClicks++;
-
-    if (starClicks >= 7) {
-      starEgg.classList.add('awakened');
-      setTimeout(() => {
-        starDialog.showModal();
-        createStarBurst();
-      }, 500);
-      starClicks = 0;
-    }
-
-    // Reset click count after 3 seconds of no clicking
-    clearTimeout(starTimer);
-    starTimer = setTimeout(() => { starClicks = 0; }, 3000);
-  });
-
-  starClose.addEventListener('click', () => starDialog.close());
-
-  function createStarBurst() {
-    const container = document.getElementById('star-burst');
-    container.innerHTML = '';
-    for (let i = 0; i < 20; i++) {
+  // Add twinkling stars to moon scene
+  function addMoonStars() {
+    const bg = document.querySelector('.moon-stars-bg');
+    if (!bg) return;
+    for (let i = 0; i < 30; i++) {
       const star = document.createElement('span');
-      star.textContent = ['⭐', '✨', '🌟', '💫'][Math.floor(Math.random() * 4)];
+      star.textContent = '·';
       star.style.position = 'absolute';
       star.style.left = Math.random() * 100 + '%';
-      star.style.top = Math.random() * 100 + '%';
-      star.style.fontSize = (0.8 + Math.random()) + 'rem';
-      star.style.animation = `sparkleFade ${0.5 + Math.random() * 1}s ease-out forwards`;
-      star.style.setProperty('--dx', (Math.random() - 0.5) * 80 + 'px');
-      star.style.setProperty('--dy', (Math.random() - 0.5) * 80 + 'px');
-      container.appendChild(star);
+      star.style.top = Math.random() * 60 + '%';
+      star.style.color = 'rgba(255,255,255,' + (0.2 + Math.random() * 0.5) + ')';
+      star.style.fontSize = (0.3 + Math.random() * 0.4) + 'rem';
+      star.style.animation = 'twinkle ' + (1.5 + Math.random() * 2) + 's ease-in-out ' + (Math.random() * 2) + 's infinite';
+      bg.appendChild(star);
     }
   }
 
-  // ===== EASTER EGG 3: Triple-click the title =====
+  moonEgg.addEventListener('click', () => {
+    moonDialog.showModal();
+    addMoonStars();
+  });
+  moonClose.addEventListener('click', () => moonDialog.close());
+
+  // ===== EASTER EGG 3: Disco Ball =====
+  const discoEgg = document.getElementById('disco-egg');
+  const discoDialog = document.getElementById('disco-dialog');
+  const discoClose = document.getElementById('disco-close');
+
+  discoEgg.addEventListener('click', () => {
+    discoDialog.showModal();
+  });
+  discoClose.addEventListener('click', () => discoDialog.close());
+
+  // ===== EASTER EGG 4: Toys =====
+  const toysEgg = document.getElementById('toys-egg');
+  const toysDialog = document.getElementById('toys-dialog');
+  const toysClose = document.getElementById('toys-close');
+
+  function createToysConfetti() {
+    const container = document.getElementById('toys-confetti');
+    container.innerHTML = '';
+    const items = ['🧸', '🎀', '🍼', '🧩', '🎈', '⭐', '💛'];
+    for (let i = 0; i < 15; i++) {
+      const el = document.createElement('span');
+      el.textContent = items[Math.floor(Math.random() * items.length)];
+      el.style.position = 'absolute';
+      el.style.left = Math.random() * 100 + '%';
+      el.style.top = '-10%';
+      el.style.fontSize = (0.7 + Math.random() * 0.8) + 'rem';
+      el.style.animation = 'confettiFall ' + (1.5 + Math.random() * 2) + 's ease-in ' + (Math.random() * 1.5) + 's forwards';
+      container.appendChild(el);
+    }
+  }
+
+  toysEgg.addEventListener('click', () => {
+    toysDialog.showModal();
+    createToysConfetti();
+  });
+  toysClose.addEventListener('click', () => toysDialog.close());
+
+  // ===== EASTER EGG 5: Double-click the title =====
   const titleEl = document.querySelector('.title');
   titleEl.addEventListener('dblclick', () => {
     titleEl.style.transition = 'all 0.6s ease';
-    titleEl.textContent = "I love you more than words can say ❤";
+    titleEl.textContent = "I love you more than words can say \u2764";
     titleEl.style.color = '#ff6b8a';
     titleEl.style.fontSize = 'clamp(1.5rem, 5vw, 2.5rem)';
     setTimeout(() => {
@@ -279,7 +301,7 @@
   });
 
   // Close dialogs on backdrop click
-  [lockDialog, unlockedDialog, starDialog].forEach(dialog => {
+  [lockDialog, unlockedDialog, moonDialog, discoDialog, toysDialog].forEach(dialog => {
     dialog.addEventListener('click', (e) => {
       if (e.target === dialog) dialog.close();
     });

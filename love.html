@@ -55,18 +55,55 @@
     </div>
   </dialog>
 
-  <!-- Easter Egg 2: Hidden star (click 7 times to reveal a surprise) -->
-  <div id="star-egg" class="star-egg" title="Just a little star...">&#10022;</div>
-  <dialog id="star-dialog" class="star-dialog">
-    <div class="star-content">
-      <h2>&#127775; You Found a Secret! &#127775;</h2>
-      <p class="star-msg">If I had to choose between breathing and loving you, I would use my last breath to tell you that I love you.</p>
-      <div class="star-animation" id="star-burst"></div>
-      <button id="star-close" class="star-close-btn">&#10084;</button>
+  <!-- Easter Egg 2: Moon -->
+  <div id="moon-egg" class="moon-egg" title="A little moon...">&#127769;</div>
+  <dialog id="moon-dialog" class="moon-dialog">
+    <div class="moon-scene">
+      <div class="moon-surface"></div>
+      <div class="moon-big">&#127765;</div>
+      <div class="moon-stars-bg"></div>
+      <div class="moon-flag">
+        <div class="moon-flag-pole"></div>
+        <div class="moon-flag-banner">I love you to the<br>moon &amp; back</div>
+      </div>
+      <div class="moon-footprints">&#128099; &#128099;</div>
+      <button id="moon-close" class="moon-close-btn">&times;</button>
     </div>
   </dialog>
 
-  <!-- Easter Egg 3: Hidden word in the page title (triple-click) -->
+  <!-- Easter Egg 3: Disco Ball -->
+  <div id="disco-egg" class="disco-egg">
+    <div class="disco-ball-icon">&#129351;</div>
+    <div class="disco-lights"></div>
+  </div>
+  <dialog id="disco-dialog" class="disco-dialog">
+    <div class="disco-content">
+      <div class="disco-ball-big">&#129351;</div>
+      <h2>Our First Dance</h2>
+      <p class="disco-msg">From our first dance, I knew I wanted to dance with you for a lifetime.</p>
+      <div class="disco-floor"></div>
+      <button id="disco-close" class="disco-close-btn">&#128151;</button>
+    </div>
+  </dialog>
+
+  <!-- Easter Egg 4: Toys -->
+  <div id="toys-egg" class="toys-egg">
+    <span class="toy toy-1">&#129528;</span>
+    <span class="toy toy-2">&#129519;</span>
+    <span class="toy toy-3">&#128228;</span>
+  </div>
+  <dialog id="toys-dialog" class="toys-dialog">
+    <div class="toys-content">
+      <div class="toys-icons">&#129528; &#128118; &#129519;</div>
+      <h2>A Little Secret...</h2>
+      <p class="toys-msg">Ready for more toys on the floor?</p>
+      <p class="toys-reveal">HERE comes number 4!</p>
+      <div class="toys-confetti" id="toys-confetti"></div>
+      <button id="toys-close" class="toys-close-btn">&#128151;</button>
+    </div>
+  </dialog>
+
+  <!-- Easter Egg 5: Hidden word in the page title (double-click) -->
 
   <script src="love.js"></script>
 </body>
