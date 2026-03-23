@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You</title>
+  <link rel="stylesheet" href="love.css" />
+</head>
+<body>
+  <!-- Floating hearts background -->
+  <div id="hearts-bg"></div>
+
+  <!-- Main heart area -->
+  <div class="container">
+    <h1 class="title">Hover over the heart</h1>
+    <div id="heart" class="heart" aria-label="Hover for a love message">&#10084;</div>
+    <div id="message-box" class="message-box">
+      <p id="message"></p>
+    </div>
+  </div>
+
+  <!-- Easter Egg 1: The Lock -->
+  <div id="lock-icon" class="lock-icon" title="What could this be?">&#128274;</div>
+  <dialog id="lock-dialog" class="lock-dialog">
+    <div class="lock-content">
+      <h2>&#128274; A Secret Just for Us</h2>
+      <p>Enter our special date to unlock...</p>
+      <div class="date-inputs">
+        <input type="text" id="lock-month" placeholder="MM" maxlength="2" inputmode="numeric" />
+        <span class="date-sep">/</span>
+        <input type="text" id="lock-day" placeholder="DD" maxlength="2" inputmode="numeric" />
+        <span class="date-sep">/</span>
+        <input type="text" id="lock-year" placeholder="YYYY" maxlength="4" inputmode="numeric" />
+      </div>
+      <button id="lock-submit" class="lock-btn">Unlock</button>
+      <p id="lock-hint" class="lock-hint"></p>
+      <button id="lock-close" class="lock-close">&times;</button>
+    </div>
+  </dialog>
+
+  <!-- Easter Egg 1: Unlocked content -->
+  <dialog id="unlocked-dialog" class="unlocked-dialog">
+    <div class="unlocked-content">
+      <div class="unlocked-hearts">&#10084; &#10084; &#10084;</div>
+      <h2>My Forever Person</h2>
+      <div class="unlocked-text">
+        <p>Since August 22, 2015, every single day with you has been the greatest adventure of my life.</p>
+        <p>I have loved traveling the world with you — from every new city we've explored together to every quiet sunrise we've shared in places we never imagined we'd see. You make every destination feel like home.</p>
+        <p>And building a family with you? That's the most beautiful journey of all. Watching us grow together, seeing the life we've created — there's nothing in this world I'm more proud of.</p>
+        <p>You are my best friend, my favorite travel partner, my home, and the love of my life. Every day I wake up grateful that I get to do this life with you.</p>
+        <p id="days-together" class="days-counter"></p>
+        <p class="forever">Forever and always yours. &#10084;</p>
+      </div>
+      <button id="unlocked-close" class="unlocked-close-btn">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Easter Egg 2: Moon -->
+  <div id="moon-egg" class="moon-egg" title="A little moon...">&#127769;</div>
+  <dialog id="moon-dialog" class="moon-dialog">
+    <div class="moon-scene">
+      <div class="moon-surface"></div>
+      <div class="moon-big">&#127765;</div>
+      <div class="moon-stars-bg"></div>
+      <div class="moon-flag">
+        <div class="moon-flag-pole"></div>
+        <div class="moon-flag-banner">I love you to the<br>moon &amp; back</div>
+      </div>
+      <div class="moon-footprints">&#128099; &#128099;</div>
+      <button id="moon-close" class="moon-close-btn">&times;</button>
+    </div>
+  </dialog>
+
+  <!-- Easter Egg 3: Disco Ball -->
+  <div id="disco-egg" class="disco-egg">
+    <div class="disco-ball-icon">&#129351;</div>
+    <div class="disco-lights"></div>
+  </div>
+  <dialog id="disco-dialog" class="disco-dialog">
+    <div class="disco-content">
+      <div class="disco-ball-big">&#129351;</div>
+      <h2>Our First Dance</h2>
+      <p class="disco-msg">From our first dance, I knew I wanted to dance with you for a lifetime.</p>
+      <div class="disco-floor"></div>
+      <button id="disco-close" class="disco-close-btn">&#128151;</button>
+    </div>
+  </dialog>
+
+  <!-- Easter Egg 4: Toys -->
+  <div id="toys-egg" class="toys-egg">
+    <span class="toy toy-1">&#129528;</span>
+    <span class="toy toy-2">&#129519;</span>
+    <span class="toy toy-3">&#128228;</span>
+  </div>
+  <dialog id="toys-dialog" class="toys-dialog">
+    <div class="toys-content">
+      <div class="toys-icons">&#129528; &#128118; &#129519;</div>
+      <h2>A Little Secret...</h2>
+      <p class="toys-msg">Ready for more toys on the floor?</p>
+      <p class="toys-reveal">HERE comes number 4!</p>
+      <div class="toys-confetti" id="toys-confetti"></div>
+      <button id="toys-close" class="toys-close-btn">&#128151;</button>
+    </div>
+  </dialog>
+
+  <!-- Easter Egg 5: Memory Map -->
+  <div id="map-egg" class="map-egg" title="Where have we been?">&#128205;</div>
+  <dialog id="map-dialog" class="map-dialog">
+    <div class="map-content">
+      <button id="map-close" class="map-close-btn">&times;</button>
+      <h2 class="map-title">Our Adventures</h2>
+      <p class="map-subtitle">Tap a pin to relive the memory</p>
+
+      <div class="map-canvas" id="map-canvas">
+        <!-- Subtle grid overlay -->
+        <div class="map-grid"></div>
+        <!-- Simplified landmass hints -->
+        <div class="map-land map-land-us"></div>
+        <div class="map-land map-land-cr"></div>
+
+        <!-- Connection line: Pensacola to Houston -->
+        <svg class="gulf-line" id="gulf-line" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <line x1="68" y1="72" x2="52" y2="75" stroke="rgba(0,200,180,0.4)" stroke-width="0.5" stroke-dasharray="2,2"/>
+        </svg>
+
+        <!-- Memory Pins -->
+        <div class="mem-pin" id="pin-vancouver" style="left:12%;top:18%;" data-loc="vancouver">
+          <span class="pin-dot"></span>
+          <span class="pin-label">Vancouver</span>
+        </div>
+        <div class="mem-pin" id="pin-yosemite" style="left:14%;top:48%;" data-loc="yosemite">
+          <span class="pin-dot"></span>
+          <span class="pin-label">Yosemite</span>
+        </div>
+        <div class="mem-pin" id="pin-yellowstone" style="left:28%;top:28%;" data-loc="yellowstone">
+          <span class="pin-dot"></span>
+          <span class="pin-label">Yellowstone</span>
+        </div>
+        <div class="mem-pin" id="pin-monterey" style="left:10%;top:44%;" data-loc="monterey">
+          <span class="pin-dot"></span>
+          <span class="pin-label">Monterey</span>
+        </div>
+        <div class="mem-pin" id="pin-vail" style="left:32%;top:42%;" data-loc="vail">
+          <span class="pin-dot"></span>
+          <span class="pin-label">Vail</span>
+        </div>
+        <div class="mem-pin" id="pin-missouri" style="left:52%;top:45%;" data-loc="missouri">
+          <span class="pin-dot"></span>
+          <span class="pin-label">Missouri</span>
+        </div>
+        <div class="mem-pin" id="pin-pensacola" style="left:68%;top:72%;" data-loc="pensacola">
+          <span class="pin-dot"></span>
+          <span class="pin-label">Pensacola</span>
+        </div>
+        <div class="mem-pin" id="pin-houston" style="left:52%;top:75%;" data-loc="houston">
+          <span class="pin-dot"></span>
+          <span class="pin-label">Houston</span>
+        </div>
+        <div class="mem-pin" id="pin-costarica" style="left:48%;top:95%;" data-loc="costarica">
+          <span class="pin-dot pin-dot-intl"></span>
+          <span class="pin-label">Costa Rica</span>
+        </div>
+      </div>
+
+      <!-- Memory card (shows on pin tap) -->
+      <div class="mem-card" id="mem-card">
+        <div class="mem-card-inner" id="mem-card-inner"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Easter Egg 6: Hidden word in the page title (double-click) -->
+
+  <script src="love.js"></script>
+</body>
+</html>
